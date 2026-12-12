@@ -15,6 +15,8 @@ uv run physlab list              # 実行できるコマンド一覧
 uv run physlab run pendulum      # 単振り子を実行 → outputs/mechanics/ に動画と図
 uv run physlab run pendulum --theta0-deg 30   # 引数でパラメータを変えられる
 uv run physlab run least-action  # 最小作用の原理（作用の地形、経路が真の運動に収束する動画）
+uv run physlab run janus-channel --shape s --field-on 40   # S 字の流路のヤヌス棒（動画、数分）
+uv run physlab run janus-compare # 電場なし / 側面に金属 / 端に金属を S 字・T 字で比べる
 uv run physlab run textbook      # 教科書を PDF にする → outputs/textbook/physlab-textbook.pdf
 uv run pytest                    # テスト（層の依存ルールの検査を含む）
 ```
@@ -47,7 +49,7 @@ physics/
 依存は**外側から内側へだけ**:
 `presentation → infrastructure → application → domain | numerics`。
 内側の層は matplotlib を知らない。守られているかは `uv run lint-imports`（と `uv run pytest`）が検査する。
-各層の下には題材のトピック（`mechanics/`, 将来 `waves/`, `fluids/`）が同じ名前で並ぶ。
+各層の下には題材のトピック（`mechanics/`, `softmatter/`, 将来 `waves/`, `fluids/`）が同じ名前で並ぶ。
 設計の理由は [設計書 003](docs/design/003-layered-architecture.md)。
 
 ## 新しい題材を追加する
